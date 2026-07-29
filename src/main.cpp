@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <shellscalingapi.h>
+#include <shellapi.h>
 #include <memory>
 #include <chrono>
 #include <string>

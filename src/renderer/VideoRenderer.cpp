@@ -121,7 +121,7 @@ bool VideoRenderer::ReadAndDrawNextFrame() {
         MF_SOURCE_READER_FIRST_VIDEO_STREAM, 0, &streamIndex, &flags, &timestamp, sample.GetAddressOf());
     if (FAILED(hr)) return false;
 
-    if (flags & MF_SOURCE_READER_ENDOFSTREAM) {
+    if (flags & MF_SOURCE_READERF_ENDOFSTREAM) {
         // Video habis -- loop balik ke awal. Frame pertama hasil loop baru
         // benar-benar digambar di panggilan Tick() berikutnya (skip satu
         // tick saja, tidak terlihat pada playback normal).
