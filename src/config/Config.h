@@ -1,0 +1,43 @@
+#pragma once
+#include <string>
+#include <vector>
+
+// Konfigurasi wallpaper aktif. Format penyimpanan sengaja dibuat sesederhana
+// mungkin (INI key=value) supaya tidak perlu library JSON tambahan --
+// selaras dengan prinsip "ringan" project ini.
+struct Config {
+    enum class WallpaperType {
+        Image,
+        Gif,
+        Video, // roadmap
+        Shader, // roadmap
+        Web,    // roadmap, opsional/berat
+    };
+
+    // Override wallpaper untuk satu monitor spesifik, dicocokkan lewat
+    // deviceName (mis. "\\.\DISPLAY2") terhadap MonitorInfo::deviceName hasil
+    // EnumerateMonitors(). Kalau monitor tidak punya override yang cocok,
+    // main.cpp fallback ke type/path/fps global di bawah -- itulah kenapa
+    // fitur ini disebut "opsional", default tetap satu wallpaper melebar ke
+    // semua monitor seperti sebelum multi-monitor ditambahkan.
+    struct MonitorOverride {
+        std::wstring deviceName;
+        WallpaperType type = WallpaperType::Image;
+        std::wstring path;
+        int targetFpsOverride = -1;
+    };
+
+    WallpaperType type = WallpaperType::Image;
+    std::wstring path;
+    int targetFpsOverride = -1; // -1 = pakai default renderer
+
+    // Override per-monitor, opsional. Kosong berarti semua monitor pakai
+    // type/path/fps di atas (perilaku lama, dipertahankan demi kompatibilitas
+    // config.ini yang sudah ada).
+    std::vector<MonitorOverride> monitorOverrides;
+
+    // Baca config.ini di sebelah exe. Mengembalikan false kalau file tidak
+    // ada (caller sebaiknya fallback ke argumen command line).
+    static bool LoadFromFile(const std::wstring& filePath, Config& outConfig);
+    static bool SaveToFile(const std::wstring& filePath, const Config& config);
+};
